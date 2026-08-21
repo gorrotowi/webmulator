@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0e1116" />
+  <title>WebMulator — Android emulator over WebRTC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▶</span>
+      <h1>WebMulator</h1>
+      <span class="mode-badge" id="modeBadge">–</span>
+    </div>
+    <div class="topbar-right">
+      <span class="status-dot" id="statusDot" title="connection status"></span>
+      <span id="connState" class="conn-state">offline</span>
+      <button id="menuBtn" class="btn icon-btn" title="Emulator &amp; settings" aria-label="Open emulator settings">
+        <span class="menu-icon">☰</span>
+      </button>
+      <button id="connectBtn" class="btn primary">Connect</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div id="videoWrap" class="video-wrap">
+        <video id="screen" autoplay playsinline muted></video>
+        <div id="videoPlaceholder" class="video-placeholder">
+          <div class="placeholder-inner">
+            <div class="spinner" id="spinner"></div>
+            <p id="placeholderText">Connect to stream the emulator screen…</p>
+          </div>
+        </div>
+        <div class="stats-overlay" id="statsOverlay">
+          <div class="stat"><span class="stat-label">FPS</span><span id="statFps">–</span></div>
+          <div class="stat"><span class="stat-label">Bitrate</span><span id="statBitrate">–</span></div>
+          <div class="stat"><span class="stat-label">Res</span><span id="statRes">–</span></div>
+          <div class="stat"><span class="stat-label">RTT</span><span id="statRtt">–</span></div>
+          <div class="stat"><span class="stat-label">Jitter</span><span id="statJitter">–</span></div>
+        </div>
+        <div class="controls-overlay" id="controlsOverlay">
+          <button class="chip" data-key="Power" title="Power">⏻</button>
+          <button class="chip" data-key="GoHome" title="Home">⌂</button>
+          <button class="chip" data-key="GoBack" title="Back">‹</button>
+          <button class="chip" data-key="AppSwitch" title="Recents">▦</button>
+          <button class="chip" data-key="AudioVolumeDown" title="Volume down">−</button>
+          <button class="chip" data-key="AudioVolumeUp" title="Volume up">+</button>
+          <button class="chip" id="muteBtn" title="Toggle sound">🔇</button>
+          <button class="chip" id="screenshotBtn" title="Take screenshot">📷</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar" id="sidebar" aria-label="Emulator settings">
+      <section class="card">
+        <h2>Emulator</h2>
+        <div class="device-list" id="deviceList" role="listbox" aria-label="Emulators">
+          <p class="hint">Loading devices…</p>
+        </div>
+        <div class="emulator-status">
+          <span class="dot" id="emuDot"></span>
+          <span id="emuStatusText">checking…</span>
+        </div>
+        <div class="row" style="margin-top: 10px">
+          <button id="stopEmuBtn" class="btn danger">Stop active</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Stream</h2>
+        <div class="row">
+          <div class="field slim">
+            <label for="streamW">W</label>
+            <input id="streamW" type="number" value="540" min="160" step="20" />
+          </div>
+          <div class="field slim">
+            <label for="streamH">H</label>
+            <input id="streamH" type="number" value="1200" min="160" step="20" />
+          </div>
+          <div class="field slim">
+            <label for="streamFps">FPS</label>
+            <input id="streamFps" type="number" value="30" min="5" max="60" />
+          </div>
+        </div>
+        <p class="hint">Applies on next Connect.</p>
+      </section>
+
+      <section class="card grow">
+        <h2>Log</h2>
+        <pre id="log" class="log"></pre>
+      </section>
+    </aside>
+    <div id="backdrop" class="backdrop"></div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Vendored third-party (WebDriverAgent is cloned by scripts/setup-wda.sh)
+wda/
+
+# Environment / secrets — never commit real values
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Logs & OS noise
+*.log
+.DS_Store
+
+# Local screenshots / scratch files
+/8
